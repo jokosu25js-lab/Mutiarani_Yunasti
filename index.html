@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Cantik 💖</title>
+
+  <!-- Comic Sans -->
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(#87ceeb, #c1f0c1);
+    }
+
+    /* === BACKGROUND GUNUNG === */
+    .mountains {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 80%, #6bbf59 30%, transparent 31%),
+        radial-gradient(circle at 50% 90%, #5aa04e 35%, transparent 36%),
+        radial-gradient(circle at 80% 85%, #4d8c44 32%, transparent 33%),
+        linear-gradient(#87ceeb 60%, #7ec850 60%);
+      animation: moveBg 30s linear infinite;
+      z-index: 0;
+    }
+    @keyframes moveBg {
+      from { background-position: 0 0; }
+      to { background-position: 2000px 0; }
+    }
+
+    /* === BUNGA & DAUN === */
+    .particle {
+      position: fixed;
+      top: -10%;
+      font-size: 24px;
+      animation: fall linear infinite;
+      z-index: 1;
+      opacity: 0.9;
+    }
+    @keyframes fall {
+      to { transform: translateY(120vh) rotate(360deg); }
+    }
+
+    /* === LAYER === */
+    .layer {
+      position: absolute;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+    .layer.active { display: flex; }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 32px;
+      padding: 28px 24px;
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+      animation: cardPop 0.8s ease;
+    }
+    @keyframes cardPop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff5f7e;
+      animation: floatText 2.5s ease-in-out infinite;
+    }
+    p {
+      color: #444;
+      animation: floatTextSlow 4s ease-in-out infinite;
+    }
+    @keyframes floatText {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes floatTextSlow {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* === FOTO === */
+    .photo {
+      width: 180px;
+      height: 260px;
+      margin: 16px auto;
+      border-radius: 50% / 35%;
+      overflow: hidden;
+      border: 8px solid #ff9aa2;
+      animation: floatPhoto 3s ease-in-out infinite;
+    }
+
+    .ending-photo {
+      animation: endingFloat 4s ease-in-out infinite, glow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes endingFloat {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-14px) scale(1.05); }
+    }
+
+    @keyframes glow {
+      0%,100% { box-shadow: 0 0 20px rgba(255,95,126,0.6); }
+      50% { box-shadow: 0 0 40px rgba(255,154,118,0.9); }
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @keyframes floatPhoto {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* === BUTTON === */
+    button {
+      margin-top: 20px;
+      padding: 14px 32px;
+      font-size: 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg,#ff5f7e,#ff9a76);
+      color: #fff;
+      animation: btnFloat 2.2s ease-in-out infinite;
+    }
+    @keyframes btnFloat {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MUSIK -->
+<audio id="music" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="mountains"></div>
+
+<!-- PARTIKEL BUNGA & DAUN -->
+<script>
+  const icons = ['🌸','🌼','🍃','🌺','🍂'];
+  for(let i=0;i<25;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.innerText=icons[Math.floor(Math.random()*icons.length)];
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=6+Math.random()*6+'s';
+    document.body.appendChild(p);
+  }
+</script>
+
+<!-- LAYER 1 -->
+<div class="layer active">
+  <div class="card">
+    <h1>🚀 Halo Cantik! Siap Senyum?</h1>
+    <div class="photo"><img src="rani.png"></div>
+    <p>Hai <b>Mutiarani Yunasti</b> 💕<br>Ini sedikit kata kata yang siap bikin kamu senyum hari ini ✨</p>
+    <button onclick="nextLayer()">Gaskeun 😆👉</button>
+  </div>
+</div>
+
+<!-- LAYER 2 -->
+<div class="layer">
+  <div class="card">
+    <h1>😂 Eits… Masih Kuat Ketawa?</h1>
+    <p>Kalau capek, ketawa dulu 🤭<br>Kamu hebat pwol bisa sampai sejauh ini 💪✨</p>
+    <button onclick="nextLayer()">Lanjut yuk 🤪👉</button>
+  </div>
+</div>
+
+<!-- LAYER 3 -->
+<div class="layer">
+  <div class="card">
+    <h1>🔥 Semangatnya Jangan Kendor!</h1>
+    <p>Hari boleh berat,<br>tapi Cantik harus tetap bersinar 🌈💖</p>
+    <button onclick="nextLayer()">Aku kuat 😄👉</button>
+  </div>
+</div>
+
+<!-- LAYER 4 -->
+<div class="layer">
+  <div class="card">
+    <h1>🤍 Dikit Lagi Sampai</h1>
+    <p>Terima kasih sudah bertahan sejauh ini.<br>Kamu pantas bahagia ✨🥹</p>
+    <button onclick="nextLayer()">Lanjutin 🥰👉</button>
+  </div>
+</div>
+
+<!-- LAYER 5 -->
+<div class="layer">
+  <div class="card">
+    <h1>🎉 YEAY! Kamu Keren Banget!</h1>
+    <p>Jangan lupa ya Cantik 💖<br>Kamu dicintai dan luar biasa 🤗✨</p>
+    <button onclick="nextLayer()">Lihat sini cantik 😍👉</button>
+  </div>
+</div>
+
+<!-- LAYER 6 : FOTO PENUTUP -->
+<div class="layer">
+  <div class="card">
+    <h1>💖 Untuk Cantik 💖</h1>
+    <div class="photo ending-photo">
+      <img src="jokorani.png" alt="Cantik">
+    </div>
+    <p>Terima kasih, cantik sudah sampai akhir 🌸<br>Senyum kamu itu berharga semoga kita selalu bersama, ea kiw kiw 🤪😄✨</p>
+  </div>
+</div>
+
+<script>
+  const layers=document.querySelectorAll('.layer');
+  let idx=0;
+  const music=document.getElementById('music');
+  music.volume=0.7;
+
+  function nextLayer(){
+    if(music.paused) music.play().catch(()=>{});
+    layers[idx].classList.remove('active');
+    idx++;
+    if(idx<layers.length) layers[idx].classList.add('active');
+  }
+</script>
+
+</body>
+</html>
